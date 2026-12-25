@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Dried Myrtle Games</title>
+<link rel="icon" href="logo_pom.png">
+<meta name="description" content="Dried Myrtle Games: Nar Hasadı oyununun yapımcısı.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--plum:#2f1530;--deep:#210d24;--pink:#ff8fc4;--pale:#ffe3f0;--green:#7fe0a0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--plum);color:var(--pale);font:600 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.05;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.in{width:min(1240px,100% - 40px);margin-inline:auto}
+.px{image-rendering:pixelated}
+.sp{--s:128px;width:var(--s);height:var(--s);background-size:calc(var(--s)*var(--n)) var(--s);image-rendering:pixelated;animation:go calc(var(--n)*.13s) steps(var(--n)) infinite}
+@keyframes go{to{background-position-x:calc(var(--s)*var(--n)*-1)}}
+
+.hero{position:relative;min-height:min(780px,94svh);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#2f153099,#2f153000 26%,#2f153000 62%,#2f1530),linear-gradient(90deg,#2f1530d9,#2f153000 64%),url(bg.jpg) 60% 50%/cover}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;line-height:1.1;text-decoration:none}
+.brand svg{width:40px;height:44px;flex:none}
+nav{display:flex}nav a{padding:10px 12px;text-decoration:none;font-weight:800}nav a:hover{text-decoration:underline}
+.title{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding-block:20px 90px;position:relative;z-index:1}
+.title h1{font-size:clamp(40px,7vw,84px);white-space:nowrap;color:var(--pink);display:flex;align-items:center;gap:.2em}
+.title h1 img{width:.95em}
+.title p{max-width:27em;font-size:19px}
+.soon{color:var(--pale);background:#210d24d9;font-weight:800;font-size:16px;padding:3px 10px;border-radius:4px}
+.cast{position:absolute;right:max(3vw,calc(50vw - 620px));bottom:34px;display:flex;align-items:flex-end}
+.cast .a{--s:clamp(190px,25vw,320px);margin-right:-5vw;z-index:1}
+.cast .b{--s:clamp(210px,31vw,410px)}
+
+.story{background:var(--plum);padding-block:clamp(48px,7vw,92px)}
+.story .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,6vw,84px);align-items:center}
+.story img{width:clamp(110px,20vw,240px)}
+.story h2{margin-bottom:18px}.story p{max-width:36em;font-size:19px}.story p+p{margin-top:12px}
+
+.world{background:var(--pink);color:var(--deep);padding-block:clamp(48px,7vw,84px)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+figure{margin:0}figure:first-child{grid-column:1/-1}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;border:4px solid var(--deep)}
+figcaption{font-weight:800;padding-top:8px}
+
+.who{background:var(--deep);padding-block:clamp(48px,7vw,92px)}
+.pick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+.now{text-align:center}
+.stand{display:grid;justify-items:center}
+.stand .sp{--s:256px;z-index:1}.stand img{width:270px;margin-top:-52px}
+.now h3{font-size:32px;color:var(--pink);margin:12px 0 8px}
+.now p{max-width:25em;margin-inline:auto;min-height:6.4em}
+.all{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.all button{width:112px;padding:6px 4px 9px;border:3px solid #6d3a66;border-radius:10px;background:var(--plum);color:inherit;font:800 15px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;display:grid;justify-items:center}
+.all button:hover{border-color:var(--pink)}
+.all button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--deep)}
+.all .sp{--s:84px;animation:none}
+footer{background:var(--deep);border-top:3px solid #4a2348;padding-block:26px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+
+@media(max-width:760px){
+ nav{display:none}
+ .hero{min-height:0;background:linear-gradient(#2f1530e6,#2f1530c4 42%,#2f153000 66%,#2f1530),url(bg.jpg) 62% 50%/cover}
+ .title{flex:none;padding-block:18px 0}
+ .cast{position:static;justify-content:center;padding-bottom:26px}
+ .cast .a{--s:46vw}.cast .b{--s:52vw}
+ .story .in{grid-template-columns:minmax(0,1fr)}
+ .shots{grid-template-columns:minmax(0,1fr)}
+ .pick{grid-template-columns:minmax(0,1fr)}
+ .all button{width:calc((100% - 20px)/3)}
+}
+@media(max-width:380px){.all .sp{--s:68px}}
+@media(prefers-reduced-motion:reduce){.sp{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="hero">
+ <header class="in"><a class="brand" href="#top" id="top">
+  <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 43C19 30 21 18 20 5" fill="none" stroke="#d9a27c" stroke-width="2.4" stroke-linecap="round"/><g fill="#b9c08a"><path d="M20 12C13 12 9 8 8 2c7 0 12 4 12 10Z"/><path d="M20 23C12 23 6 19 4 12c8 0 15 4 16 11Z"/><path d="M20 34C12 34 7 30 5 24c8 0 14 4 15 10Z"/></g><g fill="#93a06b"><path d="M20 12c7 0 11-4 12-10-7 0-12 4-12 10Z"/><path d="M20 23c8 0 14-4 16-11-8 0-15 4-16 11Z"/><path d="M20 34c8 0 13-4 15-10-8 0-14 4-15 10Z"/></g><circle cx="29" cy="37" r="4" fill="#5b3f78"/><circle cx="12" cy="39" r="3.2" fill="#75549a"/></svg>
+  Dried Myrtle Games</a>
+  <nav><a href="#hikaye">Hikâye</a><a href="#oyun">Oyun</a><a href="#karakterler">Karakterler</a></nav></header>
+ <div class="title in"><h1>Nar Hasadı<img class="px" src="logo_pom.png" alt=""></h1>
+  <p>Şeker pembesi bir gezegende, robot ordularına karşı üstten bakışlı bir roguelike.</p>
+  <span class="soon">Android için geliştiriliyor</span></div>
+ <div class="cast" role="img" aria-label="Minotor, Nar Sıkacağı robotunun karşısında"><div class="sp a" style="--n:6;background-image:url(minotor.png)"></div><div class="sp b" style="--n:6;background-image:url(juicer_robot.png)"></div></div>
+</div>
+
+<section class="story" id="hikaye"><div class="in"><img class="px" src="lal.png" alt="Yeşil Lâl taşı"><div>
+ <h2>Yirmi köy vardı. Bir tane kaldı.</h2>
+ <p>Nar gezegeninde biri ölünce üstünde bir nar ağacı biter. Ağacın kalbindeki yeşil taş, Lâl, gidenin sesini ve bildiklerini saklar. Ona dokunulmaz.</p>
+ <p>Sonra insanlar geldi. Neden geldiklerini söylemediler. Bazılarımız istilayı durdurmak için yasağı çiğnedi.</p></div></div></section>
+
+<section class="world" id="oyun"><div class="in"><h2>16 sefer, 16 ayrı yer</h2><div class="shots">
+ <figure><img src="s1.jpg" width="1280" height="720" alt="Minotor, enerji duvarının içinde Muhafız Robot ile savaşıyor"><figcaption>Pembe Ovalar</figcaption></figure>
+ <figure><img src="s4.jpg" width="1280" height="720" alt="Örümcek, Nar Vadisi haritasında yıkılan üssün içinde robotlarla savaşıyor"><figcaption>Nar Vadisi</figcaption></figure>
+ <figure><img src="s3.jpg" width="1280" height="720" alt="Centaur, Nar Mezarlığı haritasında insan üssünün önünde robotlarla savaşıyor"><figcaption>Nar Mezarlığı</figcaption></figure>
+ <figure><img src="s2.jpg" width="1280" height="720" alt="Fil, Sisli Bataklık haritasında robotların ateşi altında"><figcaption>Sisli Bataklık</figcaption></figure>
+</div></div></section>
+
+<section class="who" id="karakterler"><div class="in"><h2>On bir karakter</h2><div class="pick">
+ <div class="now" aria-live="polite"><div class="stand"><div class="sp" id="big" style="--n:6;background-image:url(minotor.png)"></div><img class="px" src="pedestal.png" alt=""></div><h3 id="nm">Minotor</h3><p id="tx">Boynuzlarından lazer atar, düşmanların arasından dash ile geçer.</p></div>
+ <div class="all" id="all"></div></div></div></section>
+
+<footer><div class="in"><strong>Dried Myrtle Games</strong><span>Nar Hasadı (Pomegranate Harvest) © 2026</span></div></footer>
+<script>{
+const C=[
+['minotor','Minotor','Boynuzlarından lazer atar, düşmanların arasından dash ile geçer.'],
+['elephant','Fil','Yavaş ama dayanıklı. Yere vurup çevresine şok dalgası yayar, dişleriyle hücum eder.'],
+['spider','Örümcek','Kendisi saldırmaz: nar tanelerinden çıkan yavruları onun yerine savaşır.'],
+['centaur','Centaur','Öldürdüğü robotların metalini yığıp savurur. Yığın ağırlaştıkça daha sert vurur.'],
+['monkey','Maymun','Üçüncü gözünden lazer atar. Kristal küreleri lazeri her yöne dağıtır.'],
+['frog','Kurbağa','Yürümez, önüne açılan portala ışınlanır. Yeteneği sekiz kapıyı birden açar.'],
+['raccoon','Rakun','Alın fenerindeki lazer hiç sönmez. Fırıl fırıl dönüp herkesi iter.'],
+['lion','Aslan','Önüne kükrer. Kimsenin Lâl\'ini taşımaz. Pençeleri canına mal olur.'],
+['flower','Çiçek','Geçtiği yolu dikenli sarmaşığa çevirir, yoldan savaşan bitkiler çıkarır.'],
+['tree','Ağaç','Kökleriyle yürür, kökleriyle vurup iter. Kendini ekince hızla iyileşir.'],
+['mushroom','Mantar','Kendi canından spor salar. Zehirlenen düşman ölünce canı mantara döner.']];
+const all=document.getElementById('all'),big=document.getElementById('big'),nm=document.getElementById('nm'),tx=document.getElementById('tx');
+all.innerHTML=C.map((c,i)=>`<button id="k-${c[0]}" data-i="${i}" aria-pressed="${!i}"><span class="sp" style="--n:6;background-image:url(${c[0]}.png)"></span>${c[1]}</button>`).join('');
+all.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=C[b.dataset.i];
+ for(const x of all.children)x.setAttribute('aria-pressed',x===b);
+ big.style.backgroundImage=`url(${c[0]}.png)`;nm.textContent=c[1];tx.textContent=c[2]});
+}</script></body></html>
